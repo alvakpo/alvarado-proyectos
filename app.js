@@ -6,138 +6,105 @@
  */
 
 // Catálogo de materiales necesarios para los primeros 255 metros de paredón
-// Datos extraídos de la lista de referencia del usuario y de las especificaciones del plano
 const MATERIALS = [
   {
-    id: 'hierro-6',
-    name: 'barras de 6 mm',
-    spec: 'Estribos en columnas y rióstras de encadenado',
-    category: 'hierros',
-    redCount: 5,
-    struckCount: 170,
-    unitName: 'barra de 12m',
+    id: 'bloques',
+    name: 'Bloques',
+    category: 'muros',
+    redCount: '3.700',
+    unitLabel: 'unid',
     unitShort: 'c/u',
-    price: 5600,
+    price: 1700,
+    step: 1
+  },
+  {
+    id: 'hierro-12',
+    name: 'Hierro del 12',
+    category: 'hierros',
+    redCount: '40',
+    unitLabel: 'barras',
+    unitShort: 'c/u',
+    price: 21746,
+    step: 1
+  },
+  {
+    id: 'hierro-10',
+    name: 'Hierro del 10',
+    category: 'hierros',
+    redCount: '20',
+    unitLabel: 'barras',
+    unitShort: 'c/u',
+    price: 15000,
     step: 1
   },
   {
     id: 'hierro-8',
-    name: 'barras de 8 mm',
-    spec: 'Refuerzo horizontal entre hiladas de bloques',
+    name: 'Hierro del 8',
     category: 'hierros',
-    redCount: 22,
-    struckCount: 140,
-    unitName: 'barra de 12m',
+    redCount: '60',
+    unitLabel: 'barras',
     unitShort: 'c/u',
     price: 9700,
     step: 1
   },
   {
-    id: 'hierro-10',
-    name: 'barras de 10 mm',
-    spec: 'Viga de amarre superior y columnas intermedias',
+    id: 'hierro-6',
+    name: 'Hierro del 6',
     category: 'hierros',
-    redCount: 11,
-    struckCount: 80,
-    unitName: 'barra de 12m',
+    redCount: '60',
+    unitLabel: 'barras',
     unitShort: 'c/u',
-    price: 15200,
+    price: 5600,
     step: 1
   },
   {
-    id: 'hierro-12',
-    name: 'barras de 12 mm',
-    spec: 'Armadura principal en columnas (25x25) y zapatas bajo tierra',
+    id: 'granza',
+    name: 'Granza',
+    category: 'aridos',
+    redCount: '10',
+    unitLabel: 'm³',
+    unitShort: 'c/u',
+    price: 70000,
+    step: 1
+  },
+  {
+    id: 'arena',
+    name: 'Arena',
+    category: 'aridos',
+    redCount: '20',
+    unitLabel: 'm³',
+    unitShort: 'c/u',
+    price: 43609,
+    step: 1
+  },
+  {
+    id: 'cemento',
+    name: 'Cemento',
+    category: 'aridos',
+    redCount: '80',
+    unitLabel: 'bolsas',
+    unitShort: 'c/u',
+    price: 16000,
+    step: 1
+  },
+  {
+    id: 'plasticor',
+    name: 'Plasticor',
+    category: 'aridos',
+    redCount: '60',
+    unitLabel: 'bolsas',
+    unitShort: 'c/u',
+    price: 10000,
+    step: 1
+  },
+  {
+    id: 'alambre',
+    name: 'Alambre',
     category: 'hierros',
-    redCount: 17,
-    struckCount: 145,
-    unitName: 'barra de 12m',
+    redCount: '15',
+    unitLabel: 'kg',
     unitShort: 'c/u',
-    price: 21700,
-    step: 1
-  },
-  {
-    id: 'hierro-16',
-    name: 'barras de 16 mm',
-    spec: 'Zapatas esquineras y anclajes antisísmicos',
-    category: 'hierros',
-    redCount: 3,
-    struckCount: 28,
-    unitName: 'barra de 12m',
-    unitShort: 'c/u',
-    price: 38000,
-    step: 1
-  },
-  {
-    id: 'hierro-20',
-    name: 'barras de 20 mm',
-    spec: 'Anclajes maestros de zapatas profundas',
-    category: 'hierros',
-    redCount: 1,
-    struckCount: 47,
-    unitName: 'barra de 12m',
-    unitShort: 'c/u',
-    price: 60000,
-    step: 1
-  },
-  {
-    id: 'hormigon-m3',
-    name: 'Hormigón Elaborado H21 (m³)',
-    spec: 'Zapatas (35x35) y rióstras de cimentación (30x30) bajo tierra',
-    category: 'aridos',
-    redCount: 18,
-    struckCount: 65,
-    unitName: 'metro cúbico (m³)',
-    unitShort: 'c/u',
-    price: 135000,
-    step: 1
-  },
-  {
-    id: 'arena-m3',
-    name: 'Arena Gruesa de Cantera (m³)',
-    spec: 'Mortero de asiento para 94 bloques por cada paño de 3m',
-    category: 'aridos',
-    redCount: 12,
-    struckCount: 40,
-    unitName: 'metro cúbico (m³)',
-    unitShort: 'c/u',
-    price: 34000,
-    step: 1
-  },
-  {
-    id: 'cemento-bolsa',
-    name: 'Cemento Portland (Bolsa 50 kg)',
-    spec: 'Mezcla de asiento de bloques y colado de columnas',
-    category: 'aridos',
-    redCount: 45,
-    struckCount: 350,
-    unitName: 'bolsa de 50 kg',
-    unitShort: 'c/u',
-    price: 11800,
-    step: 1
-  },
-  {
-    id: 'ladrillo-block',
-    name: 'Bloques de Concreto 39x19x19 cm (Unidad)',
-    spec: '13 unidades x m² (94 bloques por paño de 3m x 2.40m)',
-    category: 'muros',
-    redCount: 650,
-    struckCount: 3200,
-    unitName: 'unidad block',
-    unitShort: 'c/u',
-    price: 1950,
-    step: 5
-  },
-  {
-    id: 'piedra-partida',
-    name: 'Piedra Partida / Grava (m³)',
-    spec: 'Lecho de piedras de 10 a 20 cm bajo zapatas para drenaje',
-    category: 'aridos',
-    redCount: 8,
-    struckCount: 30,
-    unitName: 'metro cúbico (m³)',
-    unitShort: 'c/u',
-    price: 42000,
+    price: 4500,
     step: 1
   }
 ];
@@ -146,7 +113,7 @@ const MATERIALS = [
 let cart = {};
 
 try {
-  const savedCart = localStorage.getItem('alvarado_cart_v3');
+  const savedCart = localStorage.getItem('alvarado_cart_v4');
   if (savedCart) {
     cart = JSON.parse(savedCart);
   }
@@ -167,13 +134,13 @@ function formatMoney(amount) {
 
 function persistCart() {
   try {
-    localStorage.setItem('alvarado_cart_v3', JSON.stringify(cart));
+    localStorage.setItem('alvarado_cart_v4', JSON.stringify(cart));
   } catch (e) {
     console.warn(e);
   }
 }
 
-// RENDERIZADO DE LOS MATERIALES EN EL MISMO CUADRADO (DIVIDE-Y)
+// RENDERIZADO DE LOS MATERIALES EN EL MISMO CUADRADO
 function renderMaterialsList(filter = 'all') {
   const container = document.getElementById('materials-list-container');
   if (!container) return;
@@ -193,10 +160,10 @@ function renderMaterialsList(filter = 'all') {
         class="material-chip ${isSelected ? 'chip-selected' : ''}"
         data-category="${mat.category}"
       >
-        <!-- Número rojo + tachado -->
+        <!-- Cantidad necesaria + unidad -->
         <div class="chip-num" aria-hidden="true">
           <span class="chip-num-main">${mat.redCount}</span>
-          <span class="chip-num-struck">${mat.struckCount}</span>
+          <span class="chip-num-unit">${mat.unitLabel}</span>
         </div>
 
         <!-- Nombre + precio unitario -->
@@ -233,9 +200,9 @@ function renderMaterialsList(filter = 'all') {
 
         <!-- Subtotal (sólo visible cuando qty > 0) -->
         ${isSelected
-          ? `<div class="chip-subtotal">${formatMoney(subtotal)}</div>`
-          : `<div class="chip-subtotal" style="color:#cbd5e1">$&nbsp;0</div>`
-        }
+        ? `<div class="chip-subtotal">${formatMoney(subtotal)}</div>`
+        : `<div class="chip-subtotal" style="color:#cbd5e1">$&nbsp;0</div>`
+      }
       </div>
     `;
   }).join('');
